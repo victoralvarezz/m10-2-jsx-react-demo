@@ -19,7 +19,12 @@ const formatearEuros = (cantidad) => `${cantidad.toFixed(2)} €`;
 export default function ExpresionesYEstilos() {
   const [precioBase, setPrecioBase] = useState(100);
   const [colorDestacado, setColorDestacado] = useState('#38bdf8');
-  const IVA = 0.21;
+  const [IVA, setIVA] = useState(0.21);
+  const [descuento, setDescuento] = useState(0);
+  const importeDescuento = precioBase * descuento / 100;
+  const baseImponible = precioBase - importeDescuento;
+  const cuotaIVA = baseImponible * IVA;
+  const totalFinal = baseImponible + cuotaIVA;
 
   // Objeto de estilos dinámico en JavaScript
   const estiloTarjetaDinamica = {
@@ -49,19 +54,21 @@ export default function ExpresionesYEstilos() {
             onChange={(e) => setPrecioBase(Number(e.target.value) || 0)}
           />
 
+          <label htmlFor="iva">Tipo de IVA:</label>
+          <select id="iva" className="input" value={IVA} onChange={(e) => setIVA(Number(e.target.value))}>
+            <option value={0.21}>General (21%)</option>
+            <option value={0.10}>Reducido (10%)</option>
+            <option value={0.04}>Superreducido (4%)</option>
+          </select>
+          <label htmlFor="descuento">Descuento (%):</label>
+          <input id="descuento" type="number" className="input" min={0} max={50}
+            value={descuento} onChange={(e) => setDescuento(Math.max(0, Math.min(50, Number(e.target.value))))} />
           <ul className="list">
-            <li className="list-item">
-              <span>Operación matemática directa:</span>
-              <strong>{precioBase * IVA} € (IVA 21%)</strong>
-            </li>
-            <li className="list-item">
-              <span>Llamada a función:</span>
-              <strong>{formatearEuros(precioBase * (1 + IVA))}</strong>
-            </li>
-            <li className="list-item">
-              <span>Valores ignorados (true/false/null):</span>
-              <strong>[{true}{false}{null}{undefined}] (vacío)</strong>
-            </li>
+            <li className="list-item"><span>Precio base:</span><strong>{formatearEuros(precioBase)}</strong></li>
+            <li className="list-item"><span>Importe descontado:</span><strong>{formatearEuros(importeDescuento)}</strong></li>
+            <li className="list-item"><span>Base imponible:</span><strong>{formatearEuros(baseImponible)}</strong></li>
+            <li className="list-item"><span>Cuota de IVA:</span><strong>{formatearEuros(cuotaIVA)}</strong></li>
+            <li className="list-item"><span>Total final:</span><strong style={{ color: descuento > 0 ? 'green' : 'inherit' }}>{formatearEuros(totalFinal)}</strong></li>
           </ul>
         </div>
 

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import ResumenKPIs from './ResumenKPIs';
 
 // ============================================================================
 // [CLAVE EXPOSICIÓN 6] DEMO INTEGRADORA DE TODAS LAS CARACTERÍSTICAS DE JSX
@@ -132,6 +133,7 @@ export default function DemoIntegradora() {
           <option value="nota-asc">Nota (menor a mayor)</option>
           <option value="nombre">Nombre (A-Z)</option>
         </select>
+        <ResumenKPIs alumnos={listaFiltrada} />
         {listaFiltrada.length === 0 && <p>No se encontraron expedientes con esos criterios</p>}
         <div className="grid-2">
           {listaFiltrada.map((alumno) => (

@@ -58,10 +58,32 @@ export default function DemoIntegradora() {
   const [soloAprobados, setSoloAprobados] = useState(false);
   const [seleccionado, setSeleccionado] = useState(null);
 
+  const [expedientes, setExpedientes] = useState(EXPEDIENTES);
+  const [nombre, setNombre] = useState('');
+  const [nota, setNota] = useState('');
+  const [modulos, setModulos] = useState('');
+
+  const agregarExpediente = (e) => {
+    e.preventDefault();
+    if (!nombre.trim() || nota === '' || Number(nota) < 0 || Number(nota) > 10) return;
+    const nuevo = {
+      id: crypto.randomUUID(),
+      nombre: nombre.trim(),
+      nota: Number(nota),
+      modulos: [...new Set(modulos.split(',').map((m) => m.trim().toUpperCase()).filter(Boolean))]
+    };
+    setExpedientes([...expedientes, nuevo]);
+    setNombre('');
+    setNota('');
+    setModulos('');
+    setBusqueda('');
+    setSoloAprobados(false);
+  };
+
   const [busqueda, setBusqueda] = useState('');
   const [orden, setOrden] = useState('nota-desc');
 
-  const listaFiltrada = EXPEDIENTES.filter((a) =>
+  const listaFiltrada = expedientes.filter((a) =>
     (!soloAprobados || a.nota >= 5) && a.nombre.toLowerCase().includes(busqueda.toLowerCase())
   );
   if (orden === 'nota-desc') listaFiltrada.sort((a, b) => b.nota - a.nota);
@@ -92,6 +114,16 @@ export default function DemoIntegradora() {
           )}
         </div>
 
+        <form className="box" onSubmit={agregarExpediente}>
+          <h3>Nuevo expediente</h3>
+          <label htmlFor="nombre">Nombre completo</label>
+          <input id="nombre" className="input" required value={nombre} onChange={(e) => setNombre(e.target.value)} />
+          <label htmlFor="nota">Nota</label>
+          <input id="nota" className="input" type="number" min="0" max="10" step="0.01" required value={nota} onChange={(e) => setNota(e.target.value)} />
+          <label htmlFor="modulos">Módulos separados por comas</label>
+          <input id="modulos" className="input" placeholder="DI, PSP, AD" value={modulos} onChange={(e) => setModulos(e.target.value)} />
+          <button className="btn" type="submit">Añadir expediente</button>
+        </form>
         <input className="input" placeholder="Buscar alumno por nombre" value={busqueda}
           onChange={(e) => setBusqueda(e.target.value)} />
         <label htmlFor="orden">Ordenar por:</label>

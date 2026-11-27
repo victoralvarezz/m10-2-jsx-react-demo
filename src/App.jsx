@@ -21,19 +21,24 @@ const SECCIONES = [
 
 export default function App() {
   const [activa, setActiva] = useState('01');
+  const [temaClaro, setTemaClaro] = useState(false);
 
   // Localizamos dinámicamente el componente a renderizar según la pestaña activa
   const seccionActual = SECCIONES.find((sec) => sec.id === activa);
   const ComponenteActivo = seccionActual.componente;
 
   return (
-    <div className="layout">
+    <div className={temaClaro ? 'tema-claro' : 'tema-oscuro'}>
+     <div className="layout"></div>
       <header className="header">
         <div>
           <h1>M10.2. JSX (JavaScript XML) con React</h1>
           <p>Demostración interactiva para exposición en clase · Abre los archivos de src/components/ en VS Code</p>
         </div>
         <span className="pill">React 18 + Vite</span>
+        <button className="btn" onClick={() => setTemaClaro(!temaClaro)}>
+             {temaClaro ? 'Modo oscuro' : 'Modo claro'}
+</button>
       </header>
 
       {/* Navegación generada dinámicamente con .map() y key única */}
@@ -54,6 +59,9 @@ export default function App() {
       <main>
         <ComponenteActivo />
       </main>
+      <footer className="footer">
+         Víctor Álvarez González - Desarrollo de Interfaces - {new Date().getFullYear()}
+      </footer>
     </div>
   );
 }

@@ -247,3 +247,36 @@ body {
   border-top: 1px dashed var(--border);
   padding-top: 0.75rem;
 }
+/* TICKET 01 - MODO CLARO Y OSCURO */
+
+.tema-claro {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --surface-alt: #e2e8f0;
+  --border: #cbd5e1;
+  --text: #0f172a;
+  --muted: #475569;
+  --primary: #0369a1;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.tema-claro .header {
+  background: white;
+}
+
+.tema-claro .input {
+  background: white;
+}
+
+.tema-claro .card h3 {
+  color: var(--text);
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+}

@@ -58,9 +58,15 @@ export default function DemoIntegradora() {
   const [soloAprobados, setSoloAprobados] = useState(false);
   const [seleccionado, setSeleccionado] = useState(null);
 
-  const listaFiltrada = soloAprobados
-    ? EXPEDIENTES.filter((a) => a.nota >= 5)
-    : EXPEDIENTES;
+  const [busqueda, setBusqueda] = useState('');
+  const [orden, setOrden] = useState('nota-desc');
+
+  const listaFiltrada = EXPEDIENTES.filter((a) =>
+    (!soloAprobados || a.nota >= 5) && a.nombre.toLowerCase().includes(busqueda.toLowerCase())
+  );
+  if (orden === 'nota-desc') listaFiltrada.sort((a, b) => b.nota - a.nota);
+  if (orden === 'nota-asc') listaFiltrada.sort((a, b) => a.nota - b.nota);
+  if (orden === 'nombre') listaFiltrada.sort((a, b) => a.nombre.localeCompare(b.nombre));
 
   return (
     <>
@@ -86,6 +92,15 @@ export default function DemoIntegradora() {
           )}
         </div>
 
+        <input className="input" placeholder="Buscar alumno por nombre" value={busqueda}
+          onChange={(e) => setBusqueda(e.target.value)} />
+        <label htmlFor="orden">Ordenar por:</label>
+        <select id="orden" className="input" value={orden} onChange={(e) => setOrden(e.target.value)}>
+          <option value="nota-desc">Nota (mayor a menor)</option>
+          <option value="nota-asc">Nota (menor a mayor)</option>
+          <option value="nombre">Nombre (A-Z)</option>
+        </select>
+        {listaFiltrada.length === 0 && <p>No se encontraron expedientes con esos criterios</p>}
         <div className="grid-2">
           {listaFiltrada.map((alumno) => (
             <TarjetaExpediente

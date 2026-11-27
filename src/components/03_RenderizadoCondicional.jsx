@@ -47,8 +47,8 @@ export default function RenderizadoCondicional() {
         <button type="button" className="btn" onClick={() => setNotificaciones((n) => n + 1)}>
           +1 Notificación ({notificaciones})
         </button>
-        <button type="button" className="btn btn-danger" onClick={() => setNotificaciones(0)}>
-          Poner a 0
+        <button type="button" className="btn btn-danger" onClick={() => setNotificaciones(0)} disabled={notificaciones === 0}>
+          Marcar todas como leídas
         </button>
       </div>
 
@@ -70,14 +70,14 @@ export default function RenderizadoCondicional() {
         <div className="box box-danger">
           <h3>Demostración en vivo: la Trampa del 0</h3>
           <p style={{ fontSize: '0.88rem', color: '#cbd5e1', marginBottom: '0.5rem' }}>
-            Pon el contador a <strong>0</strong> y observa la diferencia entre ambos bloques:
+            El fallo del 0 ya está corregido en ambos bloques:
           </p>
 
           <p>
-            <strong>Incorrecto</strong> (<code className="code-inline">notificaciones &amp;&amp; ...</code>):{' '}
-            {/* BUG INTENCIONADO CON FINES DIDÁCTICOS: cuando vale 0, pinta "0" */}
+            <strong>Bloque corregido</strong> (<code className="code-inline">notificaciones &gt; 0 &amp;&amp; ...</code>):{' '}
+            {/* Evitamos mostrar un cero suelto */}
             <span style={{ color: '#f87171', fontWeight: 'bold' }}>
-              {notificaciones && <span>Tienes {notificaciones} avisos</span>}
+              {notificaciones > 0 && <span>Tienes {notificaciones} avisos</span>}
             </span>
           </p>
 
@@ -89,6 +89,8 @@ export default function RenderizadoCondicional() {
           </p>
         </div>
       </div>
+
+      {notificaciones === 0 && <p>Estás al día. No tienes notificaciones pendientes</p>}
 
       <p className="file-hint">
         Archivo para mostrar en VS Code: <code className="code-inline">src/components/03_RenderizadoCondicional.jsx</code>

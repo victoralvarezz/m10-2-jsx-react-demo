@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import ResumenKPIs from './ResumenKPIs';
 
 // ============================================================================
@@ -59,7 +59,30 @@ export default function DemoIntegradora() {
   const [soloAprobados, setSoloAprobados] = useState(false);
   const [seleccionado, setSeleccionado] = useState(null);
 
-  const [expedientes, setExpedientes] = useState(EXPEDIENTES);
+  const [expedientes, setExpedientes] = useState(() => {
+    try {
+      const datos = localStorage.getItem('expedientes');
+      return datos ? JSON.parse(datos) : EXPEDIENTES;
+    } catch {
+      return EXPEDIENTES;
+    }
+  });
+
+  useEffect(() => {
+    if (expedientes === EXPEDIENTES) {
+      localStorage.removeItem('expedientes');
+    } else {
+      localStorage.setItem('expedientes', JSON.stringify(expedientes));
+    }
+  }, [expedientes]);
+
+  const restablecerDatos = () => {
+    localStorage.removeItem('expedientes');
+    setExpedientes(EXPEDIENTES);
+    setSeleccionado(null);
+    setBusqueda('');
+    setSoloAprobados(false);
+  };
   const [nombre, setNombre] = useState('');
   const [nota, setNota] = useState('');
   const [modulos, setModulos] = useState('');
@@ -133,6 +156,7 @@ export default function DemoIntegradora() {
           <option value="nota-asc">Nota (menor a mayor)</option>
           <option value="nombre">Nombre (A-Z)</option>
         </select>
+        <button type="button" className="btn btn-danger" onClick={restablecerDatos}>Restablecer datos iniciales</button>
         <ResumenKPIs alumnos={listaFiltrada} />
         {listaFiltrada.length === 0 && <p>No se encontraron expedientes con esos criterios</p>}
         <div className="grid-2">

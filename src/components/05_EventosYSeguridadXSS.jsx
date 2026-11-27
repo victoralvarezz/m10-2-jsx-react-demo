@@ -16,19 +16,21 @@ import { useState } from 'react';
 // ============================================================================
 
 export default function EventosYSeguridadXSS() {
-  const [ultimoEvento, setUltimoEvento] = useState('Ninguno todavía');
- const [entradaUsuario, setEntradaUsuario] = useState(
-  "<img src=x onerror='alert(1)' />"
-);
+  const [historial, setHistorial] = useState([]);
+  const [entradaUsuario, setEntradaUsuario] = useState('');
+
+  const registrarEvento = (mensaje) => {
+    setHistorial((prev) => [{ id: crypto.randomUUID(), mensaje }, ...prev].slice(0, 5));
+  };
 
   // Manejador sin parámetros (se pasa como referencia: onClick={manejarClickSimple})
   const manejarClickSimple = () => {
-    setUltimoEvento(`Clic simple registrado a las ${new Date().toLocaleTimeString()}`);
+    registrarEvento(`Clic simple registrado a las ${new Date().toLocaleTimeString()}`);
   };
 
   // Manejador con parámetros (requiere función flecha: onClick={() => manejarConParametro(...)})
   const manejarConParametro = (accion) => {
-    setUltimoEvento(`Acción ejecutada con parámetro: "${accion}"`);
+    registrarEvento(`Acción ejecutada con parámetro: "${accion}"`);
   };
 
   return (
@@ -41,9 +43,11 @@ export default function EventosYSeguridadXSS() {
       <div className="grid-2">
         <div className="box box-success">
           <h3>Sintaxis de Eventos (Synthetic Events)</h3>
-          <p style={{ fontSize: '0.9rem', color: '#cbd5e1' }}>
-            Último evento: <strong style={{ color: '#38bdf8' }}>{ultimoEvento}</strong>
-          </p>
+          <p>Últimos 5 eventos:</p>
+          <ul className="list">
+            {historial.map((evento) => <li key={evento.id}>{evento.mensaje}</li>)}
+          </ul>
+          <button type="button" className="btn btn-danger" onClick={() => setHistorial([])}>Limpiar historial</button>
           <div className="btn-row">
             {/* Referencia directa a la función */}
             <button type="button" className="btn" onClick={manejarClickSimple}>
@@ -70,6 +74,11 @@ export default function EventosYSeguridadXSS() {
             value={entradaUsuario}
             onChange={(e) => setEntradaUsuario(e.target.value)}
           />
+          <div className="btn-row">
+            <button type="button" className="btn" onClick={() => setEntradaUsuario('<script>alert(1)</script>')}>Cargar payload XSS de prueba 1</button>
+            <button type="button" className="btn" onClick={() => setEntradaUsuario('<img src=x onerror=alert(2)>')}>Cargar payload XSS de prueba 2</button>
+            <button type="button" className="btn" onClick={() => setEntradaUsuario('<svg onload=alert(3)>')}>Cargar payload XSS de prueba 3</button>
+          </div>
           <div
             style={{
               marginTop: '0.75rem',

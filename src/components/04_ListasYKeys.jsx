@@ -21,10 +21,21 @@ const MODULOS_INICIALES = [
 export default function ListasYKeys() {
   const [modulos, setModulos] = useState(MODULOS_INICIALES);
   const [nuevoNombre, setNuevoNombre] = useState('');
+  const [busqueda, setBusqueda] = useState('');
+  const [error, setError] = useState('');
+  const modulosFiltrados = modulos.filter((m) =>
+    m.nombre.toLowerCase().includes(busqueda.toLowerCase()) ||
+    m.codigo.toLowerCase().includes(busqueda.toLowerCase())
+  );
 
   const agregarModulo = (e) => {
     e.preventDefault();
     if (!nuevoNombre.trim()) return;
+    if (modulos.some((m) => m.nombre.toLowerCase() === nuevoNombre.trim().toLowerCase())) {
+      setError('Este módulo ya existe.');
+      return;
+    }
+    setError('');
 
     const nuevo = {
       id: `mod-${Date.now()}`, // ID único estable (mejor que usar el índice del array)
@@ -68,8 +79,12 @@ export default function ListasYKeys() {
         </button>
       </form>
 
+      {error && <p style={{ color: 'red' }} role="alert">{error}</p>}
+      <input type="text" className="input" placeholder="Buscar por nombre o código" value={busqueda}
+        onChange={(e) => setBusqueda(e.target.value)} />
+      <p>Mostrando {modulosFiltrados.length} de {modulos.length} módulos</p>
       <ul className="list">
-        {modulos.map((modulo) => (
+        {modulosFiltrados.map((modulo) => (
           // [CLAVE EXPOSICIÓN] La `key` va siempre en el elemento raíz del `.map()`
           <li key={modulo.id} className="list-item">
             <div>

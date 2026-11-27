@@ -14,11 +14,17 @@
 // ============================================================================
 
 // Pequeño componente auxiliar (obligatoriamente empieza en MAYÚSCULA)
+import { useState } from 'react';
+
+// ============================================================================
+// [CLAVE EXPOSICIÓN 1] REGLAS SINTÁCTICAS FUNDAMENTALES DE JSX
+// ----------------------------------------------------------------------------
 function EtiquetaInfo({ texto }) {
   return <span className="pill">{texto}</span>;
 }
 
 export default function SintaxisYFragmentos() {
+  const [nombre, setNombre] = useState('');
   // Este bloque demuestra el uso de Fragment (<>...</>):
   // Si inspeccionas el DOM en el navegador (F12), verás que el Fragment
   // NO crea ningún <div> extra envolviendo las tarjetas.
@@ -44,8 +50,19 @@ export default function SintaxisYFragmentos() {
               type="text"
               className="input"
               placeholder="Ej.: Elena Martínez"
-              readOnly={false}
+              value={nombre}
+              onChange={(e) => setNombre(e.target.value)}
             />
+            {nombre.length > 0 && nombre.length < 3 && (
+          <p style={{ color: 'red' }} role="alert">
+           El nombre debe tener al menos 3 caracteres.
+           </p>
+)
+}
+
+{nombre.length >= 3 && (
+  <p>Bienvenido/a al portal, {nombre}</p>
+)}
           </div>
 
           <div className="box box-warn">
